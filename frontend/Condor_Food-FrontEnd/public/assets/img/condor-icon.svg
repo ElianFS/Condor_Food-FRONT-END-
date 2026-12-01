@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">
+  <defs>
+    <!-- Gradiente Dorado Metálico -->
+    <linearGradient id="goldGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe272"/>
+      <stop offset="35%" stop-color="#d4af37"/>
+      <stop offset="70%" stop-color="#aa8010"/>
+      <stop offset="100%" stop-color="#ffd54f"/>
+    </linearGradient>
+
+    <!-- Gradiente Rojo Chileno -->
+    <linearGradient id="redGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#d32f2f"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <!-- Gradiente Azul Marino Profundo -->
+    <linearGradient id="navyGradIcon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1b3d"/>
+      <stop offset="50%" stop-color="#00012e"/>
+      <stop offset="100%" stop-color="#050a1a"/>
+    </linearGradient>
+
+    <filter id="iconShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <g transform="translate(5, 5)" filter="url(#iconShadow)">
+    <!-- Borde exterior dorado -->
+    <circle cx="65" cy="65" r="63" fill="url(#goldGradIcon)" stroke="#5c4406" stroke-width="1.5"/>
+    
+    <!-- Anillo Rojo Chileno -->
+    <circle cx="65" cy="65" r="58" fill="url(#redGradIcon)"/>
+    
+    <!-- Anillo interior dorado -->
+    <circle cx="65" cy="65" r="52" fill="none" stroke="url(#goldGradIcon)" stroke-width="2"/>
+    
+    <!-- Núcleo Azul Marino Profundo -->
+    <circle cx="65" cy="65" r="49" fill="url(#navyGradIcon)"/>
+
+    <!-- Cordillera de Los Andes -->
+    <path d="M 22 88 L 42 62 L 56 75 L 75 52 L 95 76 L 108 88 Z" fill="#d4af37" opacity="0.35"/>
+    <path d="M 35 88 L 52 68 L 65 80 L 82 60 L 98 88 Z" fill="#ffffff" opacity="0.18"/>
+
+    <!-- SILUETA CÓNDOR -->
+    <g fill="url(#goldGradIcon)" stroke="#8c6b12" stroke-width="0.6">
+      <path d="M 65 52 C 55 42 38 33 26 38 C 24 45 32 50 40 55 C 33 54 28 58 30 63 C 36 65 44 67 52 68 C 45 69 41 73 44 77 C 50 78 58 76 65 74 Z"/>
+      <path d="M 65 52 C 75 42 92 33 104 38 C 106 45 98 50 90 55 C 97 54 102 58 100 63 C 94 65 86 67 78 68 C 85 69 89 73 86 77 C 80 78 72 76 65 74 Z"/>
+      <path d="M 65 44 Q 60 52 61 68 Q 65 74 69 68 Q 70 52 65 44 Z" fill="url(#goldGradIcon)"/>
+      <path d="M 61 70 L 55 86 L 65 82 L 75 86 L 69 70 Z" fill="url(#goldGradIcon)"/>
+    </g>
+
+    <!-- Collarín blanco -->
+    <path d="M 62 44 Q 65 46 68 44 Q 68 47 65 48 Q 62 47 62 44 Z" fill="#ffffff"/>
+
+    <!-- Cabeza roja y pico dorado -->
+    <path d="M 63 34 Q 65 31 68 34 Q 71 38 67 42 Q 63 42 63 34 Z" fill="url(#redGradIcon)"/>
+    <path d="M 67 36 Q 73 37 72 41 Q 68 40 67 38 Z" fill="url(#goldGradIcon)"/>
+    <path d="M 64 32 Q 67 29 69 33 Z" fill="url(#goldGradIcon)"/>
+
+    <!-- Estrella Solitaria -->
+    <polygon points="65,13 67,19 73,19 68,23 70,29 65,25 60,29 62,23 57,19 63,19" fill="url(#goldGradIcon)"/>
+
+    <!-- Monograma CF inferior -->
+    <text x="65" y="105" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-weight="900" font-size="12" fill="#ffd700" letter-spacing="2">
+      CF
+    </text>
+  </g>
+</svg>

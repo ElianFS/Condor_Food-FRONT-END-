@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cóndor Food</title>
+    <!-- Conexión con el archivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado con Logo -->
+    <header style="text-align: center;">
+        <img src="c:\Users\MA-Alumno\Downloads\6704.jpg" alt="Logo Cóndor Food" class="logo">
+        <h1>Cóndor Food</h1>
+        <p class="slogan">Comida altiro en tu hogar</p>
+    </header>
+
+    <!-- Menú de Navegación con Links -->
+    <nav class="navegacion">
+        <a href="#inicio">Inicio</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#menu">Menú</a>
+        <a href="#pedido">Hacer Pedido</a>
+    </nav>
+
+    <hr>
+
+    <!-- Sección 1: ¿De qué trata? -->
+    <section id="inicio">
+        <h2>1. ¿Qué es Cóndor Food?</h2>
+        <p>Es una plataforma que conecta a personas que quieren pedir comida con restaurantes locales y repartidores.</p>
+    </section>
+
+    <!-- Sección 2: Funciones Principales -->
+    <section id="funciones">
+        <h2>2. ¿Qué puedes hacer en la App?</h2>
+        <ul>
+            <li>Ver la lista de restaurantes y menús.</li>
+            <li>Elegir tus platillos y agregarlos al carrito.</li>
+            <li>Ingresar tu dirección y confirmar el pedido.</li>
+        </ul>
+    </section>
+
+    <!-- Sección 3: Ejemplo de Menú Básico -->
+    <section id="menu">
+        <h2>3. Menú de Ejemplo</h2>
+        <table>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+            </tr>
+            <tr>
+                <td>Hamburguesa Básica</td>
+                <td>$5.000</td>
+            </tr>
+            <tr>
+                <td>Papas Fritas</td>
+                <td>$2.500</td>
+            </tr>
+            <tr>
+                <td>Bebida 500ml</td>
+                <td>$1.500</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Sección 4: Formulario de Pedido con Validación -->
+    <section id="pedido">
+        <h2>4. Realizar un Pedido</h2>
+        <form id="formularioPedido" onsubmit="return validarFormulario()">
+            
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez">
+
+            <label for="direccion">Dirección de entrega:</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Ej: Av. Principal 123">
+
+            <label for="producto">Selecciona tu producto:</label>
+            <select id="producto" name="producto">
+                <option value="">-- Selecciona una opción --</option>
+                <option value="Hamburguesa Básica">Hamburguesa Básica ($5.000)</option>
+                <option value="Papas Fritas">Papas Fritas ($2.500)</option>
+                <option value="Bebida 500ml">Bebida 500ml ($1.500)</option>
+            </select>
+
+            <button type="submit">Enviar Pedido</button>
+        </form>
+    </section>
+
+    <!-- Código de Validación Básico en JavaScript -->
+    <script>
+        function validarFormulario() {
+            var nombre = document.getElementById("nombre").value;
+            var direccion = document.getElementById("direccion").value;
+            var producto = document.getElementById("producto").value;
+
+            if (nombre === "" || direccion === "" || producto === "") {
+                alert("Por favor, completa todos los campos del formulario.");
+                return false; 
+            }
+
+            // Si todo está correcto
+            alert("¡Pedido realizado con éxito, " + nombre + "! Va en camino a " + direccion + ".");
+            return true;
+        }
+    </script>
+
+</body>
+</html>

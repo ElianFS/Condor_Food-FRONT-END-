@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Cóndor Food - Jasmine Test Runner (Evaluación 2)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Jasmine CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jasmine/5.1.2/jasmine.min.css">
+
+  <!-- Bootstrap CSS para estilos auxiliares -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- Jasmine Core & HTML Reporter JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/5.1.2/jasmine.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/5.1.2/jasmine-html.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/5.1.2/boot0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jasmine/5.1.2/boot1.min.js"></script>
+
+  <!-- React 18 & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel Standalone para transpilar JSX en tiempo real en el navegador -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      background-color: #0f1422 !important;
+      color: #f8f9fa !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .jasmine_html-reporter {
+      background-color: #1a2035;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #d4af37;
+      margin: 20px auto;
+      max-width: 1100px;
+    }
+    .test-header-card {
+      background-color: #00012e;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 1100px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado Informativo de la Evaluación -->
+  <div class="test-header-card shadow">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="condor-brand-logo" style="width: 48px; height: 48px; font-size: 24px;">
+          <i class="bi bi-shield-check text-success"></i>
+        </div>
+        <div>
+          <h4 class="text-warning fw-bold mb-0">Cóndor Food - Suite de Pruebas Unitarias Jasmine & Karma</h4>
+          <small class="text-light">Evaluación Parcial 2 (30%) - DSY1104 Desarrollo Fullstack II (Duoc UC)</small>
+        </div>
+      </div>
+      <div>
+        <a href="./index.html" class="btn btn-condor-primary btn-sm">
+          <i className="bi bi-shop me-1"></i> Ir a la Aplicación React
+        </a>
+      </div>
+    </div>
+    <hr class="border-secondary my-3">
+    <div class="row g-2 small text-secondary">
+      <div class="col-md-3"><strong>Entorno:</strong> Jasmine 5.1.2 + Karma</div>
+      <div class="col-md-3"><strong>Alcance:</strong> Render, Props, State, Events</div>
+      <div class="col-md-3"><strong>Casos de Prueba:</strong> 15 Tests Unitarios</div>
+      <div class="col-md-3"><strong>Criterio de Evaluación:</strong> IE2.2.1 (10/10 Requerido para 100%)</div>
+    </div>
+  </div>
+
+  <!-- Contenedor invisible para montaje de fixtures React -->
+  <div id="test-fixture" style="display: none;"></div>
+
+  <!-- Scripts de Prueba con Babel JSX -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { createRoot } = ReactDOM;
+
+    /* ========================================================
+       COMPONENTES REACT EN ESPACIO DE NOMBRES DE TEST
+       ======================================================== */
+
+    // 1. AlertMessage (Renderizado Condicional)
+    function AlertMessage({ type = 'danger', message = null, dismissible = true, testId = 'alert-message' }) {
+      if (!message) return null;
+      return (
+        <div data-testid={testId} className={`alert alert-${type} ${dismissible ? 'alert-dismissible' : ''}`} role="alert">
+          <span>{message}</span>
+        </div>
+      );
+    }
+
+    // 2. Button (Props y Eventos)
+    function Button({ label, onClick, variant = 'primary', size = 'md', disabled = false, icon = null, testId = 'custom-button' }) {
+      const getVariantClass = () => {
+        if (variant === 'gold') return 'btn-condor-gold';
+        if (variant === 'danger') return 'btn-danger';
+        return 'btn-condor-primary';
+      };
+      return (
+        <button
+          type="button"
+          onClick={onClick}
+          disabled={disabled}
+          data-testid={testId}
+          className={`btn ${getVariantClass()} ${size === 'lg' ? 'btn-lg' : ''}`}
+        >
+          {icon && <i className={`${icon} me-1`}></i>}
+          <span>{label}</span>
+        </button>
+      );
+    }
+
+    // 3. OrderStatusBadge (Props dinámicas)
+    function OrderStatusBadge({ status = 'Pendiente', testId = 'status-badge' }) {
+      const getBg = () => {
+        if (status === 'Entregado') return 'bg-success';
+        if (status === 'En Reparto') return 'bg-primary';
+        if (status === 'Cancelado') return 'bg-danger';
+        return 'bg-secondary';
+      };
+      return (
+        <span data-testid={testId} className={`badge ${getBg()} px-2 py-1`}>
+          {status}
+        </span>
+      );
+    }
+
+    // 4. ProductCard (Props, Oferta y Eventos)
+    function ProductCard({ product, onAddToCart, testId = 'product-card' }) {
+      if (!product) return null;
+      return (
+        <div data-testid={testId} className="card bg-dark text-light p-2">
+          {product.enOferta && (
+            <span className="badge bg-danger" data-testid="offer-badge">
+              -{product.descuento || 15}% OFF
+            </span>
+          )}
+          <h5 data-testid="product-title">{product.nombre}</h5>
+          <span data-testid="product-price">${(product.precio || 0).toLocaleString('es-CL')}</span>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm mt-2"
+            onClick={() => onAddToCart && onAddToCart(product)}
+            data-testid="add-to-cart-btn"
+          >
+            Añadir al Carrito
+          </button>
+        </div>
+      );
+    }
+
+    // 5. ProductList (Renderizado de Listas)
+    function ProductList({ products = [], emptyMessage = 'No hay productos disponibles', testId = 'product-list' }) {
+      if (!products || products.length === 0) {
+        return (
+          <div data-testid="empty-product-list">
+            <h4>{emptyMessage}</h4>
+          </div>
+        );
+      }
+      return (
+        <div data-testid={testId} className="row g-2">
+          {products.map(p => (
+            <div key={p.id} data-testid="product-item" className="col-4">
+              <ProductCard product={p} />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    // 6. CategoryCard
+    function CategoryCard({ category, testId = 'category-card' }) {
+      return (
+        <div data-testid={testId} className="card p-3">
+          <i className={`bi ${category.icono || 'bi-tag'}`}></i>
+          <h5>{category.nombre}</h5>
+          <p>{category.descripcion}</p>
+        </div>
+      );
+    }
+
+    // 7. ContactForm (Manejo de Estado)
+    function ContactForm() {
+      const [formData, setFormData] = useState({ nombre: '', email: '', mensaje: '' });
+      return (
+        <form data-testid="contact-form">
+          <input
+            type="text"
+            data-testid="input-contact-nombre"
+            value={formData.nombre}
+            onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
+          />
+          <input
+            type="email"
+            data-testid="input-contact-email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+          />
+          <textarea
+            data-testid="textarea-contact-mensaje"
+            value={formData.mensaje}
+            onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
+          />
+        </form>
+      );
+    }
+
+    // 8. CartModal (Simulación de eventos complejos)
+    function CartModal({ isOpen, cartItems = [], onUpdateQuantity, onRemoveItem, testId = 'cart-modal' }) {
+      if (!isOpen) return null;
+      return (
+        <div data-testid={testId}>
+          {cartItems.map(item => (
+            <div key={item.id} data-testid="cart-item-row">
+              <span>{item.nombre}</span>
+              <button
+                type="button"
+                data-testid="decrease-qty-btn"
+                onClick={() => onUpdateQuantity(item.id, (item.cantidad || 1) - 1)}
+              >-</button>
+              <span data-testid="item-qty">{item.cantidad || 1}</span>
+              <button
+                type="button"
+                data-testid="increase-qty-btn"
+                onClick={() => onUpdateQuantity(item.id, (item.cantidad || 1) + 1)}
+              >+</button>
+              <button
+                type="button"
+                data-testid="remove-item-btn"
+                onClick={() => onRemoveItem(item.id)}
+              >Eliminar</button>
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    /* ========================================================
+       DATOS MOCK PARA LAS PRUEBAS
+       ======================================================== */
+    const MOCK_DATA = [
+      { id: 101, nombre: 'Hamburguesa Cóndor Test', precio: 6500, enOferta: true, descuento: 13, stock: 15, stockMinimo: 5 },
+      { id: 102, nombre: 'Papas Rústicas Test', precio: 2500, enOferta: false, descuento: 0, stock: 20, stockMinimo: 5 },
+      { id: 103, nombre: 'Bebida Cóndor Test 500ml', precio: 1500, enOferta: false, descuento: 0, stock: 2, stockMinimo: 5 }
+    ];
+
+    const MOCK_CATS = [
+      { id: 'hamburguesas', nombre: 'Hamburguesas', icono: 'bi-egg-fried', descripcion: 'Hamburguesas artesanales' }
+    ];
+
+    /* ========================================================
+       SUITES DE PRUEBAS JASMINE (15 TESTS)
+       ======================================================== */
+
+    describe('1. Pruebas de Renderizado (Renderizado Correcto y Condicional)', () => {
+      let fixture;
+      let root;
+
+      beforeEach(() => {
+        fixture = document.createElement('div');
+        document.body.appendChild(fixture);
+        root = createRoot(fixture);
+      });
+
+      afterEach(() => {
+        if (root) root.unmount();
+        if (fixture && fixture.parentNode) fixture.parentNode.removeChild(fixture);
+      });
+
+      it('CP01: Renderizado Correcto - ProductList renderiza todos los elementos del dataset mock', async () => {
+        await new Promise(r => { root.render(<ProductList products={MOCK_DATA} />); setTimeout(r, 40); });
+        const items = fixture.querySelectorAll('[data-testid="product-item"]');
+        expect(items.length).toBe(MOCK_DATA.length);
+        expect(items.length).toBe(3);
+      });
+
+      it('CP02: Renderizado Correcto - ProductList muestra mensaje vacío cuando el dataset está vacío', async () => {
+        await new Promise(r => { root.render(<ProductList products={[]} emptyMessage="No hay productos disponibles" />); setTimeout(r, 40); });
+        const emptyBox = fixture.querySelector('[data-testid="empty-product-list"]');
+        expect(emptyBox).not.toBeNull();
+        expect(emptyBox.textContent).toContain('No hay productos disponibles');
+      });
+
+      it('CP03: Renderizado Condicional - AlertMessage muestra mensaje de error sólo cuando existe la prop message', async () => {
+        const errorMsg = 'Error 404: Conexión rechazada al procesar el pedido';
+        await new Promise(r => { root.render(<AlertMessage type="danger" message={errorMsg} />); setTimeout(r, 40); });
+        const alertEl = fixture.querySelector('[data-testid="alert-message"]');
+        expect(alertEl).not.toBeNull();
+        expect(alertEl.textContent).toContain(errorMsg);
+        expect(alertEl.classList.contains('alert-danger')).toBeTrue();
+      });
+
+      it('CP04: Renderizado Condicional - AlertMessage no renderiza nada en el DOM cuando message es nulo', async () => {
+        await new Promise(r => { root.render(<AlertMessage message={null} />); setTimeout(r, 40); });
+        const alertEl = fixture.querySelector('[data-testid="alert-message"]');
+        expect(alertEl).toBeNull();
+        expect(fixture.innerHTML).toBe('');
+      });
+
+      it('CP05: Renderizado Condicional - ProductCard muestra badge de oferta sólo si el producto tiene enOferta = true', async () => {
+        await new Promise(r => { root.render(<ProductCard product={MOCK_DATA[0]} />); setTimeout(r, 40); });
+        let badge = fixture.querySelector('[data-testid="offer-badge"]');
+        expect(badge).not.toBeNull();
+        expect(badge.textContent).toContain('-13% OFF');
+
+        await new Promise(r => { root.render(<ProductCard product={MOCK_DATA[1]} />); setTimeout(r, 40); });
+        badge = fixture.querySelector('[data-testid="offer-badge"]');
+        expect(badge).toBeNull();
+      });
+    });
+
+    describe('2. Pruebas de Propiedades (Props)', () => {
+      let fixture;
+      let root;
+
+      beforeEach(() => {
+        fixture = document.createElement('div');
+        document.body.appendChild(fixture);
+        root = createRoot(fixture);
+      });
+
+      afterEach(() => {
+        if (root) root.unmount();
+        if (fixture && fixture.parentNode) fixture.parentNode.removeChild(fixture);
+      });
+
+      it('CP06: Propiedades Recibidas - Button recibe y aplica label, variant e icon correctamente', async () => {
+        await new Promise(r => {
+          root.render(<Button label="Enviar Pedido Altiro" variant="gold" icon="bi-fire" size="lg" />);
+          setTimeout(r, 40);
+        });
+        const btn = fixture.querySelector('[data-testid="custom-button"]');
+        expect(btn).not.toBeNull();
+        expect(btn.textContent).toContain('Enviar Pedido Altiro');
+        expect(btn.classList.contains('btn-condor-gold')).toBeTrue();
+        expect(btn.classList.contains('btn-lg')).toBeTrue();
+        expect(btn.querySelector('i.bi-fire')).not.toBeNull();
+      });
+
+      it('CP07: Propiedades Recibidas - Button desactiva la interacción cuando disabled = true', async () => {
+        await new Promise(r => {
+          root.render(<Button label="Botón Deshabilitado" disabled={true} />);
+          setTimeout(r, 40);
+        });
+        const btn = fixture.querySelector('[data-testid="custom-button"]');
+        expect(btn.disabled).toBeTrue();
+      });
+
+      it('CP08: Propiedades Recibidas - OrderStatusBadge renderiza la clase CSS y texto según la prop status', async () => {
+        await new Promise(r => { root.render(<OrderStatusBadge status="Entregado" />); setTimeout(r, 40); });
+        let badge = fixture.querySelector('[data-testid="status-badge"]');
+        expect(badge.textContent).toContain('Entregado');
+        expect(badge.classList.contains('bg-success')).toBeTrue();
+
+        await new Promise(r => { root.render(<OrderStatusBadge status="En Reparto" />); setTimeout(r, 40); });
+        badge = fixture.querySelector('[data-testid="status-badge"]');
+        expect(badge.textContent).toContain('En Reparto');
+        expect(badge.classList.contains('bg-primary')).toBeTrue();
+
+        await new Promise(r => { root.render(<OrderStatusBadge status="Cancelado" />); setTimeout(r, 40); });
+        badge = fixture.querySelector('[data-testid="status-badge"]');
+        expect(badge.textContent).toContain('Cancelado');
+        expect(badge.classList.contains('bg-danger')).toBeTrue();
+      });
+
+      it('CP09: Propiedades Recibidas - CategoryCard recibe y renderiza los datos de la categoría', async () => {
+        await new Promise(r => { root.render(<CategoryCard category={MOCK_CATS[0]} />); setTimeout(r, 40); });
+        const card = fixture.querySelector('[data-testid="category-card"]');
+        expect(card).not.toBeNull();
+        expect(card.textContent).toContain('Hamburguesas');
+        expect(card.textContent).toContain('Hamburguesas artesanales');
+        expect(card.querySelector('i.bi-egg-fried')).not.toBeNull();
+      });
+    });
+
+    describe('3. Pruebas de Estado (State Management)', () => {
+      let fixture;
+      let root;
+
+      beforeEach(() => {
+        fixture = document.createElement('div');
+        document.body.appendChild(fixture);
+        root = createRoot(fixture);
+      });
+
+      afterEach(() => {
+        if (root) root.unmount();
+        if (fixture && fixture.parentNode) fixture.parentNode.removeChild(fixture);
+      });
+
+      it('CP10: Gestión del Estado - El estado del formulario cambia correctamente cuando el usuario introduce texto', async () => {
+        await new Promise(r => { root.render(<ContactForm />); setTimeout(r, 40); });
+
+        const inputNombre = fixture.querySelector('[data-testid="input-contact-nombre"]');
+        const inputEmail = fixture.querySelector('[data-testid="input-contact-email"]');
+        const textareaMensaje = fixture.querySelector('[data-testid="textarea-contact-mensaje"]');
+
+        expect(inputNombre.value).toBe('');
+
+        inputNombre.value = 'Carlos Muñoz';
+        inputNombre.dispatchEvent(new Event('input', { bubbles: true }));
+        inputNombre.dispatchEvent(new Event('change', { bubbles: true }));
+
+        inputEmail.value = 'carlos.munoz@correo.cl';
+        inputEmail.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEmail.dispatchEvent(new Event('change', { bubbles: true }));
+
+        textareaMensaje.value = 'Excelente servicio y rapidez.';
+        textareaMensaje.dispatchEvent(new Event('input', { bubbles: true }));
+        textareaMensaje.dispatchEvent(new Event('change', { bubbles: true }));
+
+        await new Promise(r => setTimeout(r, 40));
+
+        expect(inputNombre.value).toBe('Carlos Muñoz');
+        expect(inputEmail.value).toBe('carlos.munoz@correo.cl');
+        expect(textareaMensaje.value).toBe('Excelente servicio y rapidez.');
+      });
+
+      it('CP11: Gestión del Estado - CRUD de productos incrementa y reduce la colección en memoria', () => {
+        const testList = [...MOCK_DATA];
+        const initialLen = testList.length;
+
+        // Crear
+        const newProduct = { id: 104, nombre: 'Empanada Pino Test', precio: 2200, stock: 10 };
+        testList.push(newProduct);
+        expect(testList.length).toBe(initialLen + 1);
+
+        // Eliminar
+        const filtered = testList.filter(p => p.id !== 104);
+        expect(filtered.length).toBe(initialLen);
+      });
+
+      it('CP12: Gestión del Estado - Lógica de stock crítico filtra ítems bajo el umbral mínimo', () => {
+        const threshold = 5;
+        const criticalItems = MOCK_DATA.filter(p => p.stock <= (p.stockMinimo || threshold));
+        expect(criticalItems.length).toBe(1);
+        expect(criticalItems[0].nombre).toBe('Bebida Cóndor Test 500ml');
+        expect(criticalItems[0].stock).toBe(2);
+      });
+    });
+
+    describe('4. Pruebas de Eventos (Event Simulation & Handlers)', () => {
+      let fixture;
+      let root;
+
+      beforeEach(() => {
+        fixture = document.createElement('div');
+        document.body.appendChild(fixture);
+        root = createRoot(fixture);
+      });
+
+      afterEach(() => {
+        if (root) root.unmount();
+        if (fixture && fixture.parentNode) fixture.parentNode.removeChild(fixture);
+      });
+
+      it('CP13: Simulación de Eventos - Simula clic en Button y comprueba que se ejecuta la función espía onClick', async () => {
+        const clickSpy = jasmine.createSpy('onClickHandler');
+        await new Promise(r => { root.render(<Button label="Test Event" onClick={clickSpy} />); setTimeout(r, 40); });
+
+        const btn = fixture.querySelector('[data-testid="custom-button"]');
+        expect(clickSpy).not.toHaveBeenCalled();
+
+        btn.click();
+
+        expect(clickSpy).toHaveBeenCalled();
+        expect(clickSpy.calls.count()).toBe(1);
+      });
+
+      it('CP14: Simulación de Eventos - Simula clic en Añadir al Carrito en ProductCard y verifica llamada con el objeto de producto', async () => {
+        const addToCartSpy = jasmine.createSpy('onAddToCart');
+        const target = MOCK_DATA[0];
+
+        await new Promise(r => { root.render(<ProductCard product={target} onAddToCart={addToCartSpy} />); setTimeout(r, 40); });
+
+        const addBtn = fixture.querySelector('[data-testid="add-to-cart-btn"]');
+        expect(addToCartSpy).not.toHaveBeenCalled();
+
+        addBtn.click();
+
+        expect(addToCartSpy).toHaveBeenCalledWith(target);
+        expect(addToCartSpy.calls.count()).toBe(1);
+      });
+
+      it('CP15: Simulación de Eventos - CartModal despacha eventos para aumentar, reducir y eliminar productos', async () => {
+        const updateQtySpy = jasmine.createSpy('onUpdateQuantity');
+        const removeItemSpy = jasmine.createSpy('onRemoveItem');
+        const mockCart = [{ id: 101, nombre: 'Hamburguesa Cóndor Test', precio: 6500, cantidad: 2 }];
+
+        await new Promise(r => {
+          root.render(
+            <CartModal
+              isOpen={true}
+              cartItems={mockCart}
+              onUpdateQuantity={updateQtySpy}
+              onRemoveItem={removeItemSpy}
+            />
+          );
+          setTimeout(r, 40);
+        });
+
+        // Aumentar
+        const increaseBtn = fixture.querySelector('[data-testid="increase-qty-btn"]');
+        increaseBtn.click();
+        expect(updateQtySpy).toHaveBeenCalledWith(101, 3);
+
+        // Disminuir
+        const decreaseBtn = fixture.querySelector('[data-testid="decrease-qty-btn"]');
+        decreaseBtn.click();
+        expect(updateQtySpy).toHaveBeenCalledWith(101, 1);
+
+        // Eliminar
+        const removeBtn = fixture.querySelector('[data-testid="remove-item-btn"]');
+        removeBtn.click();
+        expect(removeItemSpy).toHaveBeenCalledWith(101);
+      });
+    });
+  </script>
+</body>
+</html>

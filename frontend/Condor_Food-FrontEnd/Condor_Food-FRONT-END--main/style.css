@@ -1,0 +1,68 @@
+/* 1. Estilo General de la Página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #00012e; 
+    color: #ffffff;            
+    margin: 20px;
+}
+
+/* 2. Encabezado, Logo y Eslogan */
+.logo {
+    width: 180px;              
+    border-radius: 12px;       
+    margin-top: 10px;
+}
+
+h1 {
+    color: #d32f2f;            
+    text-align: center;
+    margin-top: 10px;
+}
+
+.slogan {
+    font-style: italic;
+    color: #d4af37;            
+    font-size: 1.1em;
+    margin-top: -10px;
+    text-align: center;
+}
+
+/* 3. Títulos de las Secciones */
+h2 {
+    color: #d4af37;            
+    border-bottom: 2px solid #d4af37; 
+    padding-bottom: 5px;
+}
+
+/* 4. Línea Separadora */
+hr {
+    border: 1px solid #d4af37;  
+}
+
+/* 5. Listas y Texto */
+ul, ol {
+    line-height: 1.8;
+}
+
+strong {
+    color: #d4af37;            
+}
+
+/* 6. Tabla del Menú de Ejemplo */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1e1e1e;  
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #444444;  
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #d32f2f;  
+    color: #ffffff;             
+}

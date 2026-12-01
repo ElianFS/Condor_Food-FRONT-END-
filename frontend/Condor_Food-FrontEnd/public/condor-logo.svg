@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 140" width="500" height="140">
+  <defs>
+    <!-- Gradiente Dorado Metálico -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe272"/>
+      <stop offset="35%" stop-color="#d4af37"/>
+      <stop offset="70%" stop-color="#aa8010"/>
+      <stop offset="100%" stop-color="#ffd54f"/>
+    </linearGradient>
+
+    <!-- Gradiente Rojo Chileno -->
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#d32f2f"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <!-- Gradiente Azul Marino Profundo -->
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1b3d"/>
+      <stop offset="50%" stop-color="#00012e"/>
+      <stop offset="100%" stop-color="#050a1a"/>
+    </linearGradient>
+
+    <!-- Sombra para relieve -->
+    <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- EMBLEMA CIRCULAR (AZUL MARINO, ROJO Y DORADO) -->
+  <g transform="translate(10, 5)" filter="url(#badgeShadow)">
+    <!-- Borde exterior dorado -->
+    <circle cx="65" cy="65" r="63" fill="url(#goldGrad)" stroke="#5c4406" stroke-width="1.5"/>
+    
+    <!-- Anillo Rojo Chileno -->
+    <circle cx="65" cy="65" r="58" fill="url(#redGrad)"/>
+    
+    <!-- Anillo delgado dorado interior -->
+    <circle cx="65" cy="65" r="52" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+    
+    <!-- Núcleo Azul Marino Profundo -->
+    <circle cx="65" cy="65" r="49" fill="url(#navyGrad)"/>
+
+    <!-- Cordillera de Los Andes (Fondo montañoso en dorado tenue) -->
+    <path d="M 22 88 L 42 62 L 56 75 L 75 52 L 95 76 L 108 88 Z" fill="#d4af37" opacity="0.35"/>
+    <path d="M 35 88 L 52 68 L 65 80 L 82 60 L 98 88 Z" fill="#ffffff" opacity="0.18"/>
+
+    <!-- SILUETA MAJESTUOSA DEL CÓNDOR ANDINO (DORADO Y ROJO) -->
+    <!-- Alas extendidas hacia arriba -->
+    <g fill="url(#goldGrad)" stroke="#8c6b12" stroke-width="0.6">
+      <!-- Ala izquierda con plumas estilizadas -->
+      <path d="M 65 52 C 55 42 38 33 26 38 C 24 45 32 50 40 55 C 33 54 28 58 30 63 C 36 65 44 67 52 68 C 45 69 41 73 44 77 C 50 78 58 76 65 74 Z"/>
+      
+      <!-- Ala derecha con plumas estilizadas -->
+      <path d="M 65 52 C 75 42 92 33 104 38 C 106 45 98 50 90 55 C 97 54 102 58 100 63 C 94 65 86 67 78 68 C 85 69 89 73 86 77 C 80 78 72 76 65 74 Z"/>
+
+      <!-- Cuerpo del Cóndor -->
+      <path d="M 65 44 Q 60 52 61 68 Q 65 74 69 68 Q 70 52 65 44 Z" fill="url(#goldGrad)"/>
+
+      <!-- Cola en abanico -->
+      <path d="M 61 70 L 55 86 L 65 82 L 75 86 L 69 70 Z" fill="url(#goldGrad)"/>
+    </g>
+
+    <!-- Collarín blanco característico del Cóndor -->
+    <path d="M 62 44 Q 65 46 68 44 Q 68 47 65 48 Q 62 47 62 44 Z" fill="#ffffff"/>
+
+    <!-- Cabeza y pico en rojo y dorado -->
+    <path d="M 63 34 Q 65 31 68 34 Q 71 38 67 42 Q 63 42 63 34 Z" fill="url(#redGrad)"/>
+    <!-- Pico curvo dorado -->
+    <path d="M 67 36 Q 73 37 72 41 Q 68 40 67 38 Z" fill="url(#goldGrad)"/>
+    <!-- Cresta del cóndor macho -->
+    <path d="M 64 32 Q 67 29 69 33 Z" fill="url(#goldGrad)"/>
+
+    <!-- Estrella Solitaria Chilena en la cúspide -->
+    <polygon points="65,13 67,19 73,19 68,23 70,29 65,25 60,29 62,23 57,19 63,19" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- TIPOGRAFÍA DE MARCA CÓNDOR FOOD -->
+  <g transform="translate(150, 0)">
+    <!-- Texto principal "CÓNDOR" -->
+    <text x="0" y="58" font-family="'Segoe UI', -apple-system, Arial, sans-serif" font-weight="900" font-size="44" fill="url(#goldGrad)" letter-spacing="3" stroke="#00012e" stroke-width="1.5">
+      CÓNDOR
+    </text>
+    
+    <!-- Texto principal "FOOD" en Rojo Chileno resaltado con borde dorado -->
+    <text x="215" y="58" font-family="'Segoe UI', -apple-system, Arial, sans-serif" font-weight="900" font-size="44" fill="url(#redGrad)" letter-spacing="3" stroke="#ffd54f" stroke-width="1">
+      FOOD
+    </text>
+
+    <!-- Línea divisoria decorativa tricolor: Azul marino, Rojo y Dorado -->
+    <rect x="0" y="70" width="330" height="3" fill="url(#goldGrad)" rx="1.5"/>
+    <circle cx="165" cy="71.5" r="5" fill="url(#redGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+    <!-- Eslogan Oficial "Comida altiro en tu hogar" -->
+    <text x="0" y="94" font-family="'Segoe UI', -apple-system, Arial, sans-serif" font-style="italic" font-weight="600" font-size="16" fill="#ffd700" letter-spacing="1.5">
+      ★ Comida altiro en tu hogar ★
+    </text>
+
+    <!-- Subtítulo de calidad -->
+    <text x="0" y="114" font-family="'Segoe UI', -apple-system, Arial, sans-serif" font-weight="500" font-size="12" fill="#93c5fd" letter-spacing="1">
+      GASTRONOMÍA ARTESANAL CHILENA &amp; FAST DELIVERY
+    </text>
+  </g>
+</svg>

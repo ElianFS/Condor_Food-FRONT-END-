@@ -1,0 +1,318 @@
+/* ========================================================
+   CÓNDOR FOOD - IDENTIDAD VISUAL OFICIAL (EVALUACIÓN 3)
+   Paleta de Colores:
+   - Fondo Principal: Azul Marino Profundo (#00012e / #0a1128)
+   - Color Secundario y Acentos: Rojo Chileno (#d32f2f / #dc2626)
+   - Acentos de Calidad y Precios: Dorado Metálico (#d4af37 / #ffd700)
+   - Contenedores y Tarjetas: Azul Marino Noche (#0a1338 / #0f1c4d)
+   ======================================================== */
+
+:root {
+  --condor-navy: #00012e;
+  --condor-navy-card: #0a1338;
+  --condor-navy-dark: #050a1e;
+  --condor-red: #d32f2f;
+  --condor-red-hover: #b91c1c;
+  --condor-gold: #d4af37;
+  --condor-gold-bright: #ffd700;
+  --condor-text: #f8fafc;
+  --condor-text-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--condor-navy);
+  color: var(--condor-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--condor-navy);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* ========================================================
+   HEADER & NAVBAR CÓNDOR FOOD (AZUL MARINO, ROJO Y DORADO)
+   ======================================================== */
+.condor-navbar {
+  background: linear-gradient(180deg, #050a1e 0%, #00012e 100%);
+  border-bottom: 2px solid var(--condor-gold);
+}
+
+.condor-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  transition: transform 0.2s ease;
+}
+
+.condor-logo-img:hover {
+  transform: scale(1.03);
+}
+
+.condor-brand-text {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--condor-gold-bright);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.condor-brand-sub {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--condor-gold);
+}
+
+.nav-link-condor {
+  color: #e2e8f0;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-condor:hover,
+.nav-link-condor.active {
+  color: var(--condor-gold-bright) !important;
+  background-color: rgba(212, 175, 55, 0.12);
+  font-weight: bold;
+}
+
+/* ========================================================
+   TARJETAS Y CONTENEDORES (AZUL MARINO ELEGANTE + DORADO)
+   ======================================================== */
+.simple-card,
+.condor-card {
+  background-color: var(--condor-navy-card) !important;
+  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+  color: var(--condor-text) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.simple-card:hover,
+.condor-card:hover {
+  border-color: var(--condor-gold) !important;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22) !important;
+  transform: translateY(-3px);
+}
+
+/* Tarjeta de Producto */
+.product-card-simple {
+  background-color: var(--condor-navy-card) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--condor-text) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.product-card-simple:hover {
+  border-color: var(--condor-gold-bright) !important;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+  transform: translateY(-4px);
+}
+
+.product-card-simple .price-highlight {
+  color: var(--condor-gold-bright) !important;
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.product-card-simple .old-price {
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-size: 0.9rem;
+}
+
+/* Textos dentro de tarjetas */
+.simple-card h4, .simple-card h5, .simple-card h6,
+.product-card-simple h5, .product-card-simple h6,
+.text-dark {
+  color: #ffffff !important;
+}
+
+.text-secondary {
+  color: #94a3b8 !important;
+}
+
+/* ========================================================
+   BOTONES CON ESTILO CÓNDOR FOOD (ROJO & DORADO)
+   ======================================================== */
+.btn-danger {
+  background-color: var(--condor-red) !important;
+  border-color: #b91c1c !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(211, 47, 47, 0.3);
+  transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: var(--condor-red-hover) !important;
+  border-color: var(--condor-gold) !important;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+}
+
+.btn-outline-danger {
+  color: #f87171 !important;
+  border-color: var(--condor-red) !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--condor-red) !important;
+  border-color: var(--condor-gold) !important;
+  color: #ffffff !important;
+}
+
+.btn-condor-gold {
+  background: linear-gradient(135deg, #ffd700, #d4af37) !important;
+  color: #00012e !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
+}
+
+.btn-condor-gold:hover {
+  background: linear-gradient(135deg, #ffe272, #ffd700) !important;
+  box-shadow: 0 4px 14px rgba(255, 215, 0, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: none !important;
+  font-weight: 600 !important;
+}
+
+/* ========================================================
+   TABLAS Y FORMULARIOS (MODERN DARK THEME)
+   ======================================================== */
+.simple-table,
+.table {
+  color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+}
+
+.table th,
+.simple-table th {
+  background-color: #050a1e !important;
+  color: var(--condor-gold) !important;
+  border-bottom: 2px solid var(--condor-gold) !important;
+  font-weight: 700;
+}
+
+.table td,
+.simple-table td {
+  background-color: var(--condor-navy-card) !important;
+  border-bottom: 1px solid #1a2550 !important;
+  color: #e2e8f0 !important;
+  vertical-align: middle;
+}
+
+/* Modales */
+.modal-content {
+  background-color: #091233 !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--condor-gold) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+.btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Formularios */
+.form-control,
+.form-select {
+  background-color: #050a1f !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #070e2c !important;
+  color: #ffffff !important;
+  border-color: var(--condor-gold) !important;
+  box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25) !important;
+}
+
+.form-control::placeholder {
+  color: #64748b !important;
+}
+
+/* ========================================================
+   KPI CARDS DEL ADMIN (FIGURA 9)
+   ======================================================== */
+.kpi-box-blue {
+  background: linear-gradient(135deg, #1e3a8a, #0d6efd) !important;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 15px rgba(13, 110, 253, 0.25);
+}
+
+.kpi-box-green {
+  background: linear-gradient(135deg, #065f46, #10b981) !important;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.25);
+}
+
+.kpi-box-yellow {
+  background: linear-gradient(135deg, #b45309, #f59e0b) !important;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25);
+}
+
+/* ========================================================
+   FOOTER (AZUL MARINO + BORDE DORADO)
+   ======================================================== */
+footer {
+  background: linear-gradient(180deg, #00012e 0%, #030617 100%) !important;
+  border-top: 2px solid var(--condor-gold) !important;
+  color: #cbd5e1 !important;
+}
+
+footer a {
+  color: #94a3b8 !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--condor-gold-bright) !important;
+}

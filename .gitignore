@@ -1,0 +1,12 @@
+# Dependencies and builds
+node_modules/
+dist/
+target/
+
+# Logs and temp files
+*.log
+*.tmp
+~$*.docx
+~$*.xlsx
+.DS_Store
+Thumbs.db
